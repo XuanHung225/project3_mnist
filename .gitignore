@@ -1,0 +1,19 @@
+# Môi trường ảo
+venv/
+.venv/
+
+# Bộ dữ liệu MNIST (torchvision tự tải về khi chạy)
+data/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Báo cáo
+*.pdf
+
+# IDE / hệ điều hành
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
