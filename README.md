@@ -23,18 +23,61 @@ Tên tệp ảnh mẫu có dạng `3_01.png`, phần trước dấu gạch dư�
 
 ## Cài đặt
 
-Môi trường đã thử: Windows 11, Python 3.11, PyTorch 2.15 (bản CPU). Trong PowerShell:
+Môi trường đã thử: Windows 11, Python 3.11.9, PyTorch 2.15.0 (bản CPU), torchvision 0.29.2, NumPy 2.4.6, Pillow 13.0.0.
+
+Chương trình chạy trong một môi trường ảo (venv) riêng, để thư viện của dự án không lẫn với các dự án khác trên máy. Các lệnh dưới đây chạy trong PowerShell, tại thư mục gốc của repo.
+
+**1. Tạo venv bằng Python 3.11**
 
 ```powershell
-python -m venv venv
+py -3.11 -m venv venv
+```
+
+Lệnh `py -3.11` chọn đúng Python 3.11 khi máy cài nhiều phiên bản Python. Gõ `py -0` để xem các phiên bản đang có. Nếu máy chỉ có Python 3.11, dùng `python -m venv venv`.
+
+**2. Kích hoạt venv**
+
+```powershell
 venv\Scripts\Activate.ps1
+```
+
+Kích hoạt thành công thì đầu dòng lệnh hiện `(venv)`. Trong Command Prompt (cmd), dùng `venv\Scripts\activate.bat`.
+
+Nếu PowerShell báo lỗi `running scripts is disabled on this system`, chạy lệnh sau một lần rồi kích hoạt lại:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+**3. Cài thư viện**
+
+```powershell
+python -m pip install --upgrade pip
 python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 python -m pip install numpy pillow matplotlib
 ```
 
+Lệnh thứ hai cài PyTorch bản chỉ dùng CPU, nhẹ hơn nhiều so với bản có CUDA. Kiểm tra cài đặt:
+
+```powershell
+python -c "import torch, torchvision; print(torch.__version__, torchvision.__version__)"
+```
+
+**4. Những lần sau**
+
+Thư viện chỉ cần cài một lần. Mỗi lần mở terminal mới, chỉ cần kích hoạt lại venv (bước 2). Gõ `deactivate` để thoát venv.
+
+**Tạo lại venv khi bị hỏng**
+
+Một venv gắn với đúng bản Python đã tạo ra nó. Nếu bản Python đó bị gỡ hoặc nâng cấp, venv sẽ báo lỗi kiểu `Fatal Python error: Failed to import encodings module`. Khi đó thoát venv (nếu đang kích hoạt), xoá thư mục `venv` rồi làm lại từ bước 1:
+
+```powershell
+Remove-Item -Recurse -Force venv
+```
+
 ## Sử dụng
 
-Chạy các lệnh từ thư mục gốc của repo.
+Kích hoạt venv trước, rồi chạy các lệnh từ thư mục gốc của repo.
 
 **Đánh giá trên tập kiểm tra MNIST.** Lần chạy đầu sẽ tự tải bộ dữ liệu vào `data/`.
 
