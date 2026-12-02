@@ -52,17 +52,6 @@ def _to_mnist_style(img):
     canvas = np.roll(canvas, (dy, dx), axis=(0, 1))
     return Image.fromarray(canvas.astype(np.uint8))
 
-'''
-def preprocess(path, mode="basic"):
-    img = _open_gray(path)
-    if mode == "center":
-        img = ImageOps.autocontrast(img, cutoff=1)
-    img = _white_on_black(img)
-    img = _to_mnist_style(img) if mode == "center" else img.resize((28, 28), Image.LANCZOS)
-    x = torch.tensor(np.array(img), dtype=torch.float32) / 255.0
-    x = (x - MEAN) / STD
-    return x.unsqueeze(0).unsqueeze(0)          # 1x1x28x28
-'''
 
 def preprocess_pil(img, mode="basic"):
     """img: ảnh PIL chế độ 'L'. Trả về tensor 1x1x28x28 đã chuẩn hóa."""
