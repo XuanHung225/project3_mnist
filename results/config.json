@@ -1,0 +1,26 @@
+{
+  "python": "3.13.15",
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "scikit_learn": "1.6.1",
+  "numpy": "2.1.3",
+  "matplotlib": "3.10.0",
+  "gpu": "Tesla T4",
+  "seed": 42,
+  "batch_size": 128,
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "epochs": 12,
+  "split": {
+    "train": 54000,
+    "val": 6000,
+    "test": 10000
+  },
+  "normalize": {
+    "mean": 0.1307,
+    "std": 0.3081
+  },
+  "n_params": 421642,
+  "test_accuracy": 0.993,
+  "n_test_errors": 70
+}
